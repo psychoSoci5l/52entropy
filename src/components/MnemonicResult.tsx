@@ -93,6 +93,14 @@ export const MnemonicResult: React.FC<MnemonicResultProps> = ({
         </div>
       </div>
 
+      {wordCountTarget === 24 && (
+        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+          {isIt
+            ? '24 parole codificano 256 bit di input, ma un mazzo offre al massimo 225,58 bit di entropia. Una mescolata reale può fornirne meno.'
+            : '24 words encode 256 bits of input, but one deck provides at most 225.58 bits of entropy. An actual shuffle may provide less.'}
+        </p>
+      )}
+
       {!mnemonic ? (
         <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-tertiary)', fontStyle: 'italic' }}>
           {isIt

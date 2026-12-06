@@ -10,7 +10,7 @@ const STEPS = {
     {
       icon: Shuffle,
       title: '1. Mescola un mazzo fisico',
-      body: 'Usa un riffle shuffle incrociato ripetuto: taglia il mazzo in due, intervalla le carte e ricompatta. Ripeti almeno 5-7 volte. Non usare mescolate a mazzo (overhand) da sole: nonrandomizzano abbastanza. Non guardare le carte mentre mescoli.',
+      body: 'Usa un riffle shuffle incrociato ripetuto: taglia il mazzo in due, intervalla le carte e ricompatta. Ripeti più volte. Evita di usare solo la mescolata a pacchetti (overhand). Nessun numero fisso di mescolate garantisce una quantità di entropia. Non guardare le carte mentre mescoli.',
     },
     {
       icon: Keyboard,
@@ -32,7 +32,7 @@ const STEPS = {
     {
       icon: Shuffle,
       title: '1. Shuffle a physical deck',
-      body: 'Use repeated riffle shuffles: split the deck in two, interleave the cards, and press them back together. Repeat at least 5-7 times. Overhand shuffles alone are not enough. Don\'t look at the cards while shuffling.',
+      body: 'Use repeated riffle shuffles: split the deck in two, interleave the cards, and press them back together. Repeat several times. Avoid relying on overhand shuffles alone. No fixed number of shuffles guarantees a given amount of entropy. Don\'t look at the cards while shuffling.',
     },
     {
       icon: Keyboard,

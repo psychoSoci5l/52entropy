@@ -2,18 +2,16 @@
 
 ## Matematica e Entropia
 
-### Perché 225.58 bit quando a Bitcoin servono solo 128 o 256 bit?
+### Perché 24 parole non equivalgono a 256 bit di entropia?
 
-Un mazzo da 52 carte ben mescolato ha `52!` (52 fattoriale) possibili ordinamenti. L'entropia in bit è `log₂(52!) ≈ 225.58`. 
+Un mazzo da 52 carte distinte ha `52!` ordini possibili: `log₂(52!) ≈ 225,58` bit è il massimo teorico, raggiunto solo se tutti gli ordini sono equiprobabili. L'app non può stimare l'entropia della tua mescolata dall'ordine ottenuto.
 
-Per il BIP-39:
-- **12 parole** = 128 bit di entropia + 4 bit di checksum → 132 bit
-- **24 parole** = 256 bit di entropia + 8 bit di checksum → 264 bit
+Il [formato BIP-39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki#generating-the-mnemonic) codifica così l'input:
 
-225.58 > 128, quindi un mazzo mescolato è **più che sufficiente** per 12 parole. Per 24 parole servirebbero ~256 bit, ma:
-1. Il rango di Lehmer (0 → 52!-1) viene passato attraverso SHA-256, producendo 256 bit uniformi.
-2. L'entropia "effettiva" è limitata a 225.58 bit, ma per applicazioni pratiche è computazionalmente indistinguibile da 256 bit casuali.
-3. Se vuoi il massimo, usa due mazzi mescolati indipendentemente.
+- **12 parole:** 128 bit di input (i primi 16 byte del digest) + 4 bit di checksum.
+- **24 parole:** 256 bit di input (tutti i 32 byte del digest) + 8 bit di checksum.
+
+In entrambi i casi hash e checksum sono deterministici: non aggiungono entropia. Il formato a 12 parole può rappresentare al massimo 128 bit di entropia prima di un'eventuale passphrase, ma un mazzo inserito per intero non garantisce quel livello. Con 24 parole ottenute da un solo mazzo il massimo teorico resta 225,58 bit, e la mescolata reale può fornirne meno.
 
 ### Cosa significa "Codice di Lehmer" / "Factoradic"?
 
@@ -21,14 +19,11 @@ Per il BIP-39:
 
 ### Perché fate SHA-256 del rango invece di usarlo direttamente?
 
-Il rango di Lehmer non è distribuito uniformemente nei suoi bit più significativi. Passarlo attraverso SHA-256 garantisce:
-1. Distribuzione uniforme dei bit
-2. Resistenza a eventuali bias nel mescolamento
-3. Compatibilità con lo standard BIP-39 (che richiede 128-256 bit di entropia uniforme)
+I bit più significativi del rango hanno una distribuzione non uniforme anche se tutti gli ordini del mazzo sono equiprobabili. SHA-256 fornisce un digest di lunghezza fissa da cui ricaviamo l'input del mnemonico. Non rende imprevedibile un ordine prevedibile e non garantisce 256 bit di entropia.
 
-### Il motore "Pragmatico (SHA-256 String)" è sicuro?
+### Che differenza c'è tra Factoradic e SHA-256 String?
 
-È un'alternativa più semplice: fa l'hash della sequenza canonica delle carte (es. `"AS,10H,KD,2C,..."`). È deterministico e riproducibile, ma **non conserva l'intera entropia del mazzo** — SHA-256 tronca a 256 bit. Il motore Factoradic è la scelta matematicamente superiore.
+Factoradic applica SHA-256 alla rappresentazione del rango di Lehmer; SHA-256 String lo applica alla sequenza canonica delle carte. Entrambi sono deterministici e partono dallo stesso limite della sorgente. Per riprodurre le stesse parole, usa lo stesso ordine, lo stesso motore e lo stesso numero di parole.
 
 ---
 
