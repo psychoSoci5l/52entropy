@@ -22,10 +22,10 @@ Questa è la parte **più importante**. Un mazzo mal mescolato produce entropia 
 ### Tecnica consigliata: Riffle Shuffle (+ wash)
 
 1. **Wash iniziale**: Spargi le carte a faccia in giù su un tavolo e mescolale a mano per 30 secondi.
-2. **7 Riffle Shuffle**: Dividi il mazzo in due metà uguali e fai la mescolata "a ponte". Ripeti 7 volte. [Studi matematici](https://en.wikipedia.org/wiki/Gilbert%E2%80%93Shannon%E2%80%93Reeds_model) dimostrano che 7 riffle shuffle sono sufficienti per randomizzare un mazzo da 52 carte.
+2. **Riffle shuffle ripetuti**: Dividi il mazzo in due metà uguali e fai la mescolata "a ponte". Ripeti più volte. Un numero fisso di mescolate manuali non garantisce una quantità specifica di entropia.
 3. **Un taglio finale**: Taglia il mazzo una volta.
 
-✅ Il mazzo è ora sufficientemente casuale (~225.58 bit di entropia).
+225,58 bit è il massimo teorico se tutti gli ordini sono equiprobabili. L'app non misura l'entropia della mescolata reale.
 
 ---
 
@@ -87,15 +87,15 @@ Clicca **"Demo Mescolata Casuale"** per riempire automaticamente il mazzo con un
 
 ---
 
-## 🔢 Fase 4: Verifica l'Entropia
+## 🔢 Fase 4: Leggi i dati del mazzo
 
 Con 52 carte inserite:
 
-1. Il pannello **"Calcolo dell'Entropia"** mostra:
-   - Entropia del mazzo: ~225.58 bit
-   - Requisito Bitcoin: 128/256 bit ✓
-   - Rango di Lehmer (numero decimale esatto della permutazione)
-   - Digest SHA-256 dell'entropia
+1. Il pannello **"Limite di entropia del mazzo"** mostra:
+   - Limite teorico del mazzo: circa 225,58 bit, non una misurazione
+   - Lunghezza dell'input BIP-39: 128 bit per 12 parole, 256 bit per 24
+   - Rango di Lehmer (nel motore Factoradic)
+   - Digest SHA-256, che non aggiunge entropia
 
 2. Puoi passare tra i due motori:
    - **Factoradic (52!)**: Calcolo matematico esatto della permutazione
@@ -105,7 +105,7 @@ Con 52 carte inserite:
 
 ## 🔑 Fase 5: Genera il Seed
 
-1. Scegli tra **12 parole** (128 bit) o **24 parole** (256 bit)
+1. Scegli **12 parole** (input da 128 bit) o **24 parole** (input da 256 bit). Le 24 parole non aumentano l'entropia del mazzo.
 2. La frase mnemonica BIP-39 viene generata automaticamente
 3. **Proteggi lo schermo!** Clicca l'icona dell'occhio 👁 per mascherare il seed
 

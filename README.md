@@ -38,19 +38,19 @@
 
 ## 🧮 La Matematica
 
-Un mazzo da 52 carte ben mescolato ha `52!` permutazioni possibili:
+Un mazzo da 52 carte distinte ha `52!` ordini possibili. Solo se ogni ordine è equiprobabile si raggiunge il massimo teorico:
 
-$$log_2(52!) \approx 225.58\text{ bit}$$
+$$\log_2(52!) \approx 225.58\text{ bit}$$
 
-> Più che sufficiente per **12 parole** (128 bit) o **24 parole** (256 bit con SHA-256).
+Una mescolata reale può fornire meno entropia. 52Entropy conosce l'ordine inserito, ma non può misurare quanto fosse imprevedibile il modo in cui è stato ottenuto.
 
-L'algoritmo usa il **codice di Lehmer (factoradic)** per assegnare un rango esatto a ogni permutazione, poi SHA-256 per uniformare i bit.
+Per [BIP-39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki#generating-the-mnemonic), il formato a **12 parole** codifica 128 bit di input e 4 bit di checksum; quello a **24 parole** codifica 256 bit di input e 8 bit di checksum. L'app usa rispettivamente i primi 16 byte o tutti i 32 byte del digest SHA-256. La lunghezza dell'input e il checksum non misurano né aumentano l'entropia: **24 parole da un solo mazzo non equivalgono a 256 bit di entropia**.
 
 ---
 
 ## 🎯 Il Metodo Zucco — Implementato Passo per Passo
 
-> **Luglio 2026.** La discussione sulla vulnerabilità ColdCard Mk3 ha riacceso l'attenzione sull'entropia fisica. Giacomo Zucco ha descritto il metodo manuale per derivare un seed BIP-39 da un mazzo di carte. **52Entropy lo implementa integralmente, con un miglioramento crittografico.**
+> **Luglio 2026.** La discussione sulla vulnerabilità ColdCard Mk3 ha riacceso l'attenzione sull'entropia fisica. Giacomo Zucco ha descritto il metodo manuale per derivare un seed BIP-39 da un mazzo di carte. 52Entropy ne implementa il principio usando SHA-256 per derivare l'input del mnemonico.
 
 ### Confronto Passo per Passo
 
@@ -58,7 +58,7 @@ L'algoritmo usa il **codice di Lehmer (factoradic)** per assegnare un rango esat
 |---|---|---|---|
 | 1 | Assegna a ogni carta un numero 0–51 (es. Quadri A=0) | `deckIndex` 0–51: Picche 0-12, Cuori 13-25, Quadri 26-38, Fiori 39-51 | ✅ Stesso principio |
 | 2 | Calcola rango della permutazione con **Lehmer code** → R | `computeLehmerRank()` — BigInt nativo, complessità O(n²) | ✅ Identico |
-| 3 | Prendi i **128 bit più significativi** di R, oppure usa modulo → S | **SHA-256(R)** → primi 128 bit. Hash crittografico come estrattore di uniformità | ⚡ **Superiore** |
+| 3 | Prendi i **128 bit più significativi** di R, oppure usa modulo → S | **SHA-256(R)** → primi 128 bit. Digest deterministico | ⚙️ Derivazione diversa |
 | 4 | Checksum = primi **4 bit** di SHA-256(S) | `SHA-256(S)[0] >> 4` | ✅ Identico |
 | 5 | Concatena: 128 bit + 4 bit = **132 bit** | Entropia + checksum = 132 bit | ✅ Identico |
 | 6 | Dividi in **12 gruppi da 11 bit** | Split ogni 11 bit, conversione binaria | ✅ Identico |
@@ -66,11 +66,9 @@ L'algoritmo usa il **codice di Lehmer (factoradic)** per assegnare un rango esat
 
 ### Perché SHA-256(R) invece degli MSB?
 
-`52!` **non è una potenza di 2**. I bit più significativi di un numero in `[0, 52!-1]` hanno una distribuzione **non uniforme** — alcune combinazioni di bit sono impossibili nel range. Prendere gli MSB direttamente introduce un bias sottile ma reale.
+I bit più significativi del rango non sono distribuiti uniformemente neppure con ordini equiprobabili, perché `52!` non è una potenza di 2. L'app usa invece un digest di lunghezza fissa. SHA-256 non garantisce un output uniforme per una sorgente arbitraria: se la mescolata è prevedibile, anche il risultato è prevedibile.
 
-**SHA-256 è un estrattore di casualità crittografica**: produce 256 bit perfettamente uniformi indipendentemente dal bias dell'input. È lo stesso approccio usato da BIP-39 per il checksum.
-
-### Provato Matematicamente
+### Esempi di verifiche
 
 ```typescript
 // Test: identità → rango 0

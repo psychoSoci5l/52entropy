@@ -122,7 +122,7 @@ export async function calculateDeckEntropy(
   if (engine === 'factoradic') {
     const rankBigInt = computeLehmerRank(cards);
     const rankHex = rankBigInt.toString(16).padStart(64, '0');
-    // SHA-256 of the exact rank bytes ensures cryptographic uniformity for BIP-39 entropy
+    // Hash the rank bytes for BIP-39 input; the digest adds no entropy.
     const rankBytes = bigIntToUint8Array32(rankBigInt);
     const entropyBytes = await sha256(rankBytes);
     return {

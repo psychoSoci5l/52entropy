@@ -121,14 +121,10 @@ export const Header: React.FC<HeaderProps> = ({ lang, onLangChange }) => {
               }}
             >
               "Calcolare l'entropia equivalente esatta é pallosissimo. Ma un mazzo di 52 carte ben mescolato ha piú di 128 bit. Ci sono metodi non noiosi anche se matematicamente meno eleganti. Un tool che parte dal mazzo e genera seed sul device sarebbe top."
-              <br /><br />
-              <span style={{ fontSize: '0.82rem', fontStyle: 'normal', color: 'var(--text-secondary)' }}>
-                "Un mazzo ben mescolato fornisce log2(52!) ≈ 225 bit, fin troppo per 128 bit di entropia necessarie in Bitcoin."
-              </span>
             </blockquote>
 
             <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-              <strong>52Entropy</strong> è stato sviluppato in omaggio a questa visione: offrire una soluzione open-source, offline, trasparente e matematicamente ineccepibile.
+              <strong>52Entropy</strong> è nato da questa idea ed è open source e utilizzabile offline.
             </p>
           </div>
         </div>

@@ -103,7 +103,7 @@ export const DeckProgress: React.FC<DeckProgressProps> = ({
           {isComplete ? (
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--ok)' }}>
               <CheckCircle2 size={14} />
-              {isIt ? 'Mazzo completo! ~225.58 bit di entropia calcolati.' : 'Complete deck! ~225.58 bits of entropy calculated.'}
+              {isIt ? 'Mazzo completo. L’entropia dipende da come è stato mescolato.' : 'Deck complete. Entropy depends on how it was shuffled.'}
             </span>
           ) : (
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-secondary)' }}>

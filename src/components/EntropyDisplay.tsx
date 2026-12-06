@@ -22,7 +22,7 @@ export const EntropyDisplay: React.FC<EntropyDisplayProps> = ({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
         <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem', fontWeight: 600 }}>
           <Calculator size={20} color="var(--accent)" />
-          {isIt ? "Calcolo dell'Entropia del Mazzo" : 'Deck Entropy Calculation'}
+          {isIt ? 'Limite di entropia del mazzo' : 'Deck entropy limit'}
         </h3>
 
         {/* Engine Switcher */}
@@ -53,25 +53,25 @@ export const EntropyDisplay: React.FC<EntropyDisplayProps> = ({
       >
         <div style={{ background: 'var(--bg-elevated)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
-            {isIt ? 'Entropia del Mazzo Completo' : 'Full Deck Entropy'}
+            {isIt ? 'Massimo teorico (52 carte)' : 'Theoretical maximum (52 cards)'}
           </div>
           <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}>
-            ~225.58 Bits
+            {isIt ? '225,58 bit' : '225.58 bits'}
           </div>
           <div style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)', marginTop: '4px' }}>
-            log₂(52!) = log₂(8.0658 × 10⁶⁷)
+            {isIt ? 'Se tutti gli ordini sono equiprobabili. Non è una misura della mescolata.' : 'If all orders are equally likely. This does not measure your shuffle.'}
           </div>
         </div>
 
         <div style={{ background: 'var(--bg-elevated)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
-            {isIt ? 'Requisito Bitcoin (12 / 24 Parole)' : 'Bitcoin Requirement (12 / 24 Words)'}
+            {isIt ? 'Input BIP-39 (12 / 24 parole)' : 'BIP-39 input (12 / 24 words)'}
           </div>
-          <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--ok)', fontFamily: 'var(--font-mono)' }}>
+          <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', fontFamily: 'var(--font-mono)' }}>
             128 / 256 Bits
           </div>
-          <div style={{ fontSize: '0.7rem', color: 'var(--ok)', marginTop: '4px' }}>
-            {isIt ? '✓ 225.58 bit sono più che sufficienti!' : '✓ 225.58 bits is more than enough!'}
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
+            {isIt ? 'SHA-256 e checksum non aggiungono entropia.' : 'SHA-256 and the checksum add no entropy.'}
           </div>
         </div>
 
@@ -103,8 +103,8 @@ export const EntropyDisplay: React.FC<EntropyDisplayProps> = ({
               <AlertTriangle size={14} color="var(--accent)" style={{ flexShrink: 0 }} />
               <span>
                 {isIt
-                  ? 'Digest sotto = solo anteprima non crittografica. L\'entropia reale si calcola solo con le 52 carte complete.'
-                  : 'Digest below = non-cryptographic preview only. Real entropy is computed only with the complete 52-card deck.'}
+                  ? 'Il digest è solo un’anteprima. Per generare le parole servono tutte e 52 le carte.'
+                  : 'This digest is a preview only. All 52 cards are needed to generate the words.'}
               </span>
             </div>
           )}
@@ -123,7 +123,7 @@ export const EntropyDisplay: React.FC<EntropyDisplayProps> = ({
           <div style={{ background: 'var(--bg-elevated)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '6px', fontWeight: 600 }}>
               <Hash size={14} />
-              <span>{isIt ? 'Digest Entropia Generato (SHA-256 256-bit Hex):' : 'Generated Entropy Digest (SHA-256 256-bit Hex):'}</span>
+              <span>{isIt ? 'Digest SHA-256 (256 bit, esadecimale):' : 'SHA-256 digest (256 bits, hexadecimal):'}</span>
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-primary)', wordBreak: 'break-all', fontWeight: 600, opacity: 0.9 }}>
               {entropyResult.entropyHex}
